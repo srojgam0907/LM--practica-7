@@ -1,0 +1,285 @@
+/* TODO: aplicar este estilo a TODOS los elementos de la web */
+ body{
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  line-height: 1.55;
+}
+
+/* TODO: aplicar este fondo general claro y suave al elemento body cuyo id sea sec_ppal. ¿Tendría el mismo efecto si solo realizo la selección por el id y no incluyo el elemento body? */
+/* Respuesta: si tendría el mismo efecto*/
+  body#sec_ppal{
+  background: #faf7ff; /* Lila ultra suave */
+  color: #2b2d42;
+}
+
+/* TODO: aplicar el siguiente estilo a la cabecera principal, pero teniendo en cuenta que en un futuro la web podrá contener otras cabeceras en secciones donde no queremos que se aplique este estilo */
+ .cab_ppal{
+  background: linear-gradient(135deg, #5a189a, #7b2cbf);
+  color: #fff;
+  text-align: center;
+  padding: 32px 14px;
+  box-shadow: 0 2px 10px rgba(90, 24, 154, .28);
+}
+
+.cab_ppal figure{
+  margin: 25px;
+  background-color: #9757ce;
+}
+
+.cab_ppal img{
+  margin: 15px 0px auto;
+}
+
+/* TODO: aplicar solo a elementos h1 que estén contenidos dentro de la cabecera principal y sean descendientes directos. ¿Tendría sentido este selector o se podría simplificar mucho más? justifica tu respuesta. */
+/* Respuesta: si que podría simplificarse por que un documento html solo puede tener un h1, por lo que el selector podria ser solo h1 */
+  .cab_ppal > h1{
+  font-size: 3.5rem;
+  letter-spacing: 1.5px;
+}
+
+/* TODO: aplicar solo a elementos de clase "subtitulo" que estén contenidos dentro de la cabecera principal sin importar si es un descendiente directo */
+ .cab_ppal .subtitulo{
+  margin-top: 6px;
+  font-size: 1rem;
+  color: #f5e9ff; /* MUY visible sobre el fondo */
+  opacity: 0.95;
+}
+
+/* TODO: aplicar el estilo correcto a la barra de navegación, teniendo en cuenta el elemento (nav) y la clase que utiliza (menu). */
+ nav.menu{
+  background: #9d4edd; /* Morado suave distinto al header */
+  border-bottom: 2px solid #7b2cbf;
+}
+
+/*
+En el resto de selectores para elementos dentro de la barra de navegación, utiliza  el selector que acabas de generar para el estilo anterior + lo que se te pida...
+*/
+
+/* TODO: aplicar solo a elementos "ul" descendientes de la barra de navegación  */
+ nav.menu ul{
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  padding: 8px 0;
+}
+
+/* TODO: aplicar solo a elementos "li" descendientes de la barra de navegación  */
+ nav.menu li{
+  display: inline-block;
+}
+
+/* TODO: aplicar solo a elementos "li" adyacentes a otro elemento "li", que estén dentro de la barra de navegación  */
+ nav.menu li+li{
+  margin-left: 16px;
+}
+
+/* TODO: aplicar solo a elementos "a" descendientes de la barra de navegación  */
+ nav.menu a{
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 6px;
+  transition: background-color .2s, color .2s, transform .08s;
+}
+
+/*
+¿Qué es una pseudoclase en CSS?
+
+Una pseudoclase sirve para seleccionar elementos según un estado especial, algo que no se puede seleccionar solo con HTML.
+
+No depende del árbol del documento, sino de cómo el usuario interactúa o de condiciones dinámicas.
+
+Ejemplos muy típicos:
+
+:hover → cuando el ratón pasa por encima
+
+:focus → cuando un elemento recibe el foco (por teclado o clic)
+
+:active → mientras el botón del ratón está presionado
+
+:checked → checkbox o radio seleccionados
+
+:disabled → elementos de formulario deshabilitados
+
+:nth-child() → cuando un elemento ocupa cierta posición
+
+:first-child, :last-child, etc.
+
+TODO: aplica el estilo siguiente a los enlaces que están dentro de la barra de navegación, cuando el ratón pasa por encima...
+*/
+ .menu a:hover{
+  background: #f0ecff;
+  color: #5a189a;
+  transform: translateY(-2px);
+}
+
+main.contenedor {
+/* TODO: establece su ancho al valor más pequeño entre 1100px y el 92% del ancho de su contenedor padre. Pista en el enlace: https://developer.mozilla.org/es/docs/Web/CSS/Reference/Values/min */
+  width: min(1100px, 92%);
+  margin: 30px auto 40px;
+  display: grid;
+  gap: 22px;
+}
+
+/* TODO: aplicar a todos los elementos que tengan la clase "card" */
+ .card{
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 20px 22px;
+  box-shadow: 0 2px 12px rgba(123, 44, 191, .12);
+  border-left: 6px solid #7b2cbf;
+}
+
+/* TODO: aplicar a los elementos h2 */
+ h2{
+  color: #5a189a;
+  margin-bottom: 6px;
+  font-size: 1.5rem;
+}
+
+/* TODO: aplicar a los elementos h3 */
+ h3{
+  color: #7b2cbf;
+  /*
+	PROPIEDAD ABREVIADA (shorthand property): es una propiedad de CSS que permite escribir varias propiedades relacionadas en una sola línea.
+	
+	Por ejemplo, la propiedad abreviada margin, en lugar de usar las propiedades específicas margin-top, margin-right, margin-bottom y margin-left.
+	
+	¿Cómo funciona con margin? (padding también funciona exactamente igual)
+	
+	- Un valor: Se aplica a los cuatro lados (superior, derecho, inferior, izquierdo).
+	- Dos valores: El primer valor se aplica a los márgenes superior e inferior, y el segundo a los márgenes izquierdo y derecho.
+	- Tres valores: El primer valor es para la parte superior, el segundo para los lados izquierdo y derecho (se aplican por igual), y el tercer valor para la parte inferior.
+	- Cuatro valores: Cada valor corresponde a un lado específico en el siguiente orden: superior, derecho, inferior, izquierdo.
+	
+	Algunas otras propiedades abreviadas importantes y muy usadas en CSS son:
+	
+	- padding (padding-top,padding-right, padding-bottom y padding-left):
+	
+	   padding: 20px 10px;
+	
+	- border (border-width, border-style y border-color)
+	
+	   border: 2px solid red;
+	
+	- background (background-color, background-image, background-repeat, background-position, background-size y background-attachment):
+	
+	   background: url("fondo.jpg") no-repeat center/cover fixed;
+	
+	- font (font-style, font-variant, font-weight, font-size, line-height y font-family):
+	
+	   font: italic small-caps bold 18px/1.5 "Segoe UI", sans-serif;
+	
+	- list-style (list-style-type, list-style-position y list-style-image):
+	
+	   list-style: square inside url(icono.png);
+	
+	TODO: ¿Puedes hacerlo tú con las propiedades específicas para los márgenes?
+  */
+  margin-top: 6px;
+  margin-bottom: 12px;
+  margin-right: 2px;
+  margin-left: 2px;
+  font-size: 1.25rem;
+}
+
+/* TODO: aplicar a los elementos h3 que estén justo a continuación de un h2 */
+ h2 + h3{
+  color: #0a9396;
+  /* TODO: investiga como subrayar el texto y hazlo aquí*/
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+/* TODO: utiliza el selector de hijo directo para aplicar este estilo al texto marcado con "strong" cuyo padre sea un elemento "h3" */
+ h3 > strong{
+  background: #94d2bd;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* TODO: strong dentro de span dentro de h3 */
+ h3 span strong{
+  color: #ae2012;
+}
+
+/* TODO: aplicar a los párrafos */
+ p {
+  margin: 10px 0;
+  color: #2b2d42;
+}
+
+/* TODO: aplicar al texto marcado con "em", que esté dentro de un "h2" y sea hijo directo de #primero */
+ #primero > h2 em{
+  background: #e0c3fc;
+  padding: 0 6px;
+  border-radius: 4px;
+  color: #3a0ca3;
+}
+
+a.enlace-externo {
+  font-weight: 700;
+  color: #7b2cbf;
+}
+
+em.especial {
+  background: #000;
+  color: #ffea00;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.normal span {
+  font-weight: 700;
+  color: #5a189a;
+}
+
+/* TODO: cambiar el color de fondo con el color #FCF7AC a los span de clase "resalte"*/
+ .resalte span{
+  background-color: #FCF7AC;
+}
+
+.color_fondo {
+  background: #f0ecff;
+  border-left: 5px solid #7b2cbf;
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+
+/* TODO: enlaces ("a") que sean hijos directos de un párrafo que esté dentro de una sección cuyo id sea "segundo" */
+ #segundo p > a{
+  text-transform: uppercase;
+  color: #0a9396;
+}
+
+.lead {
+  font-size: 1.1rem;
+  color: #5a189a;
+}
+
+footer.pie {
+  /*TODO: Centra el texto en el pie de la web */
+  text-align: center;
+  color: #fff; /* Color blanco */
+  background: #5a189a;
+  padding: 18px 10px;
+  margin-top: 30px;
+  font-size: .95rem;
+  border-top: 3px solid #7b2cbf;
+}
+
+/*TODO: Si has creado el enlace correctamente en el pie como se pide en el HTML, podrás observar que no se muestra el texto en blanco, sino en el típico azul que por defecto los navegadores muestran para el texto de los elementos "a".
+¿Se te ocurre cómo puedes cambiar ese comportamiento para forzar que el color de los enlaces dentro de footer de clase "pie" para los enlaces sea blanco y aplicarle también un grosor al texto de 700?  */
+footer.pie a p{
+  text-decoration: none;
+  color: #fff;
+  font-weight: 700;
+}
+
+/* Esto es una pista para el anterior TODO... modifica el estilo de los enlaces visitados del pie página*/
+footer.pie a p:visited {
+  color: #d9d9d9;        /* gris claro cuando ha sido visitado */
+}

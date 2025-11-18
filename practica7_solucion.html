@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+
+<!-- TODO: Añade información del idioma de la web al navegador -->
+
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Práctica 7: Elementos HTML y selectores CSS</title>
+  <link rel="stylesheet" href="miestilo_solucion.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Elms+Sans:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+</head>
+
+<!-- TODO: Añade el id "sec_ppal" al body para poder seleccionarlo por id desde CSS -->
+
+<body id="sec_ppal">
+
+  <!-- TODO: Añade una cabecera con una clase que se llame "cab_ppal", que incluya:
+   * El título de la página (el mismo que se usa en la pestaña del navegador).
+	 * Un párrafo con la clase "subtitulo" con el contenido: Tipo, universal, descendiente, clase, id, hijo, adyacente y combinaciones.
+	 * Una imagen dentro de un contenedor de bloque apropiado. Dicha imagen debe ocupar solo el 80% del ancho del contenedor padre, estar centrada y tener un margen de 15 pixeles arriba y abajo.
+	 * El fondo del contenedor de la imagen debes cambiarlo de color a un tono más suave del mismo color del contenedor de clase "cab_ppal". También debería tener un margen de 25 pixeles alrededor.
+	 * El CSS para la imagen debes crearlo tú en el fichero miestilo.css
+  -->
+
+  <header class="cab_ppal" id="top">
+    <h1>Práctica 7: Elementos HTML y selectores CSS</h1>
+    <p class="subtitulo">Tipo, universal, descendiente, clase, id, hijo, adyacente y combinaciones</p>
+    <figure>
+      <img alt="imagen cabecera" src="img/img1.jpg">
+    </figure>
+  </header>
+
+  <nav class="menu">
+    <ul>
+      <li><a href="#primero">Primero</a></li>
+      <li><a href="#segundo">Segundo</a></li>
+      <li><a href="#tercero">Tercero</a></li>
+    </ul>
+  </nav>
+
+  <main class="contenedor">
+    <section id="primero" class="card">
+      <h2>Sección 1 <em>(descendientes)</em></h2>
+      <h3>Subtítulo <strong>directo</strong> en h3</h3>
+
+      <p>
+        <a href="https://www.htmlquick.com/es/tutorials.html" class="enlace-externo">HTML &amp; CSS: Tutoriales</a>
+      </p>
+      <p>
+        <a href="https://es.lipsum.com/">Lorem Ipsum</a> es simplemente texto de relleno.
+        <em>Este <span class="resalte">énfasis</span> está dentro de un párrafo.</em>
+      </p>
+
+      <p class="nota color_fondo">
+        Este párrafo usa la clase <code>.color_fondo</code>.
+      </p>
+    </section>
+
+    <section id="segundo" class="card normal">
+      <h2>Sección 2 <em>(selectores descendientes)</em></h2>
+      <h3>Subtítulo con <span><strong>strong no directo</strong></span></h3>
+
+	  <!-- TODO: el texto "enlace" debe abrir una nueva pestaña con la web https://es.wikipedia.org/wiki/Imprenta -->
+
+      <p>
+        Texto con <em class="especial">énfasis especial</em> y un <span>span normal</span>, además de un <a href="https://es.wikipedia.org/wiki/Imprenta">enlace</a>.
+      </p>
+
+      <p>
+        Otro párrafo con <em class="especial">énfasis especial</em> y un
+        <span class="resalte">span resaltado</span>.
+      </p>
+    </section>
+
+    <section id="tercero" class="card">
+
+    <!-- TODO: A esta sección le falta una clase para que tenga el mismo estilo de tarjeta que las demás -->
+	
+      <h2>Sección 3</h2>
+      <h3>Selectores de hermano adyacente</h3>
+
+      <p class="lead">
+        Aquí probamos el selector <code>h2 + h3</code> y diferencias entre hijo directo y descendiente.
+      </p>
+
+      <p>
+        También combinaciones como <code>#primero p a</code>, <code>.normal span</code> o
+        <code>section#segundo p > a</code>.
+      </p>
+    </section>
+  </main>
+
+  <footer class="pie">
+	<!-- TODO: Incluir la funcionalidad de ir a TOP de la página web al pulsar el texto del siguiente párrafo -->
+    <a href="#top"><p>&copy; 2025 — 1º DAM, IES Saladillo</p></a>
+  </footer>
+
+</body>
+</html>
